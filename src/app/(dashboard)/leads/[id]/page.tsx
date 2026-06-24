@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, MessageCircle } from "lucide-react";
+import { ArrowLeft, MessageCircle, Phone } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { ActivityTimeline } from "@/components/leads/activity-timeline";
 import { AddActivityDialog } from "@/components/leads/add-activity-dialog";
+import { CallStatusBadge, CallStatusButton } from "@/components/leads/call-status-button";
 import { CustomFieldsCard } from "@/components/leads/custom-fields-card";
 import { EditLeadDialog } from "@/components/leads/edit-lead-dialog";
 import { LeadNotesEditor } from "@/components/leads/lead-notes-editor";
@@ -148,22 +149,53 @@ export default async function LeadDetailPage({
                       : "Never"}
                   </p>
                 </div>
+                <div>
+                  <p className="text-muted-foreground">Call Status</p>
+                  <div className="mt-1">
+                    {lead.call_status ? (
+                      <CallStatusBadge status={lead.call_status} />
+                    ) : (
+                      <span className="font-medium text-slate-400">Not logged</span>
+                    )}
+                  </div>
+                </div>
               </div>
 
               <Separator />
               <LeadNotesEditor leadId={lead.id} initialNotes={lead.notes} />
 
-              {whatsappLink && (
-                <a
-                  href={whatsappLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(buttonVariants({ variant: "outline" }))}
-                >
-                  <MessageCircle className="mr-2 h-4 w-4" />
-                  Open WhatsApp
-                </a>
-              )}
+              <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+                <CallStatusButton
+                  leadId={lead.id}
+                  currentStatus={lead.call_status}
+                />
+                {lead.phone && (
+                  <a
+                    href={`tel:${lead.phone.replace(/\D/g, "")}`}
+                    className={cn(
+                      buttonVariants({ variant: "outline" }),
+                      "h-10 w-full justify-center sm:w-auto"
+                    )}
+                  >
+                    <Phone className="mr-2 h-4 w-4" />
+                    Call {formatPhone(lead.phone)}
+                  </a>
+                )}
+                {whatsappLink && (
+                  <a
+                    href={whatsappLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cn(
+                      buttonVariants({ variant: "outline" }),
+                      "h-10 w-full justify-center border-emerald-200 text-emerald-700 hover:bg-emerald-50 sm:w-auto"
+                    )}
+                  >
+                    <MessageCircle className="mr-2 h-4 w-4" />
+                    WhatsApp
+                  </a>
+                )}
+              </div>
             </CardContent>
           </Card>
 

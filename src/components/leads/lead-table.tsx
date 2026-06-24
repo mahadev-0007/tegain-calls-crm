@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { CallStatusBadge, CallStatusButton } from "@/components/leads/call-status-button";
 import { cn } from "@/lib/utils";
 import {
   formatDate,
@@ -104,7 +105,10 @@ export function LeadTable({ leads, hasFilters }: LeadTableProps) {
                         {lead.stage.name}
                       </Badge>
                     )}
-                    {neverContacted && (
+                    {lead.call_status && (
+                      <CallStatusBadge status={lead.call_status} />
+                    )}
+                    {neverContacted && !lead.call_status && (
                       <Badge
                         variant="outline"
                         className="border-amber-200 bg-amber-50 text-amber-700"
@@ -115,6 +119,14 @@ export function LeadTable({ leads, hasFilters }: LeadTableProps) {
                   </div>
                 </div>
                 <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-muted-foreground" />
+              </div>
+
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <CallStatusButton
+                  leadId={lead.id}
+                  currentStatus={lead.call_status}
+                  compact
+                />
               </div>
 
               <div className="mt-3 space-y-1.5 text-sm text-muted-foreground">
@@ -148,7 +160,7 @@ export function LeadTable({ leads, hasFilters }: LeadTableProps) {
 
       <div className="hidden overflow-hidden rounded-xl border bg-white shadow-sm md:block">
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[900px] border-collapse text-sm">
+        <table className="w-full min-w-[1000px] border-collapse text-sm">
           <thead>
             <tr className="border-b bg-slate-50/80 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">
               <th className="px-4 py-3 font-medium">Lead</th>
@@ -158,6 +170,7 @@ export function LeadTable({ leads, hasFilters }: LeadTableProps) {
               <th className="px-4 py-3 font-medium">Form / Campaign</th>
               <th className="px-4 py-3 font-medium">Assigned</th>
               <th className="px-4 py-3 font-medium">Created</th>
+              <th className="px-4 py-3 font-medium">Call Status</th>
               <th className="px-4 py-3 font-medium">Last Contact</th>
               <th className="px-4 py-3 font-medium w-24" />
             </tr>
@@ -260,6 +273,14 @@ export function LeadTable({ leads, hasFilters }: LeadTableProps) {
                     <p className="text-[11px] text-slate-400">
                       {formatDate(getLeadCreatedAt(lead))}
                     </p>
+                  </td>
+
+                  <td className="px-4 py-3.5" onClick={(e) => e.stopPropagation()}>
+                    <CallStatusButton
+                      leadId={lead.id}
+                      currentStatus={lead.call_status}
+                      compact
+                    />
                   </td>
 
                   <td className="px-4 py-3.5">

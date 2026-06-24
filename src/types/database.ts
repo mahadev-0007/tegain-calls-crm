@@ -11,6 +11,14 @@ export type ActivityType =
   | "stage_change";
 export type ActivitySource = "manual" | "system" | "import";
 export type TeamRole = "admin" | "sales";
+export type CallStatus =
+  | "callback"
+  | "busy"
+  | "connected"
+  | "no_answer"
+  | "voicemail"
+  | "wrong_number"
+  | "not_interested";
 
 export interface Package {
   id: string;
@@ -59,6 +67,8 @@ export interface Lead {
   stage_id: string;
   assigned_to: string | null;
   last_contacted_at: string | null;
+  call_status: CallStatus | null;
+  call_status_at: string | null;
   import_batch_id: string | null;
   created_at: string;
   updated_at: string;
