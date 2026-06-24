@@ -234,17 +234,27 @@ export function ImportWizard() {
             </CardHeader>
             <CardContent className="space-y-3">
               {preview.headers.map((header) => (
-                <div key={header} className="flex items-center gap-4">
-                  <span className="w-48 truncate text-sm font-medium">{header}</span>
-                  <span className="text-muted-foreground">→</span>
+                <div
+                  key={header}
+                  className="flex flex-col gap-2 rounded-lg border bg-slate-50/50 p-3 sm:flex-row sm:items-center sm:gap-4 sm:border-0 sm:bg-transparent sm:p-0"
+                >
+                  <span className="truncate text-sm font-medium sm:w-48">{header}</span>
+                  <span className="hidden text-muted-foreground sm:inline">→</span>
                   <Select
                     value={mapping[header] ?? "skip"}
                     onValueChange={(v) =>
                       v && setMapping((m) => ({ ...m, [header]: v as ColumnMapping[string] }))
                     }
                   >
-                    <SelectTrigger className="w-52">
-                      <SelectValue />
+                    <SelectTrigger className="w-full sm:w-52">
+                      <SelectValue>
+                        {LEAD_FIELD_OPTIONS.find((o) => o.value === mapping[header])?.label ??
+                          (mapping[header] === "custom"
+                            ? "Custom field (form data)"
+                            : mapping[header] === "skip"
+                              ? "Skip"
+                              : "Select mapping")}
+                      </SelectValue>
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="custom">Custom field (form data)</SelectItem>
@@ -265,7 +275,7 @@ export function ImportWizard() {
             <CardHeader>
               <CardTitle className="text-base">Preview (first 5 rows)</CardTitle>
             </CardHeader>
-            <CardContent>
+            <CardContent className="overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow>

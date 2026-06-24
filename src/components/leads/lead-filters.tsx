@@ -9,6 +9,7 @@ import {
 } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Search, X, SlidersHorizontal } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
@@ -106,12 +107,12 @@ export function LeadFilters({
           )}
         </div>
 
-        <div className="flex flex-wrap items-end gap-3">
-          <SlidersHorizontal className="mb-2.5 hidden h-4 w-4 text-muted-foreground sm:block" />
+        <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-end">
+          <SlidersHorizontal className="col-span-2 mb-0 hidden h-4 w-4 text-muted-foreground sm:col-span-1 sm:mb-2.5 sm:block" />
 
-          <FilterField label="Stage">
+          <FilterField label="Stage" className="min-w-0">
             <Select value={stage} onValueChange={(v) => v && updateParams({ stage: v })}>
-              <SelectTrigger className="h-10 w-[140px]">
+              <SelectTrigger className="h-10 w-full min-w-0 sm:w-[140px]">
                 <SelectValue>
                   {stage === "all"
                     ? "All stages"
@@ -129,9 +130,9 @@ export function LeadFilters({
             </Select>
           </FilterField>
 
-          <FilterField label="Package">
+          <FilterField label="Package" className="min-w-0">
             <Select value={pkg} onValueChange={(v) => v && updateParams({ package: v })}>
-              <SelectTrigger className="h-10 w-[140px]">
+              <SelectTrigger className="h-10 w-full min-w-0 sm:w-[140px]">
                 <SelectValue>
                   {pkg === "all"
                     ? "All packages"
@@ -149,9 +150,9 @@ export function LeadFilters({
             </Select>
           </FilterField>
 
-          <FilterField label="Assignee">
+          <FilterField label="Assignee" className="min-w-0">
             <Select value={assignee} onValueChange={(v) => v && updateParams({ assignee: v })}>
-              <SelectTrigger className="h-10 w-[140px]">
+              <SelectTrigger className="h-10 w-full min-w-0 sm:w-[140px]">
                 <SelectValue>
                   {assignee === "all"
                     ? "All assignees"
@@ -170,9 +171,9 @@ export function LeadFilters({
           </FilterField>
 
           {formNames.length > 0 && (
-            <FilterField label="Form">
+            <FilterField label="Form" className="min-w-0 col-span-2 sm:col-span-1">
               <Select value={form} onValueChange={(v) => v && updateParams({ form: v })}>
-                <SelectTrigger className="h-10 w-[160px]">
+                <SelectTrigger className="h-10 w-full min-w-0 sm:w-[160px]">
                   <SelectValue>
                     {form === "all" ? "All forms" : form}
                   </SelectValue>
@@ -190,7 +191,7 @@ export function LeadFilters({
           )}
 
           {hasFilters && (
-            <Button variant="ghost" size="sm" onClick={clearFilters} className="mb-0.5 h-10">
+            <Button variant="ghost" size="sm" onClick={clearFilters} className="col-span-2 h-10 sm:col-span-1 sm:mb-0.5">
               <X className="mr-1 h-4 w-4" />
               Clear
             </Button>
@@ -212,12 +213,14 @@ export function LeadFilters({
 function FilterField({
   label,
   children,
+  className,
 }: {
   label: string;
   children: ReactNode;
+  className?: string;
 }) {
   return (
-    <div className="flex flex-col gap-1">
+    <div className={cn("flex flex-col gap-1", className)}>
       <span className="text-xs font-medium text-muted-foreground">{label}</span>
       {children}
     </div>

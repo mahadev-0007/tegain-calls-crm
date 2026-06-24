@@ -13,7 +13,7 @@ export default async function SettingsPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Settings</h1>
+        <h1 className="text-xl font-bold tracking-tight sm:text-2xl">Settings</h1>
         <p className="text-muted-foreground">
           Packages, pipeline stages, and team overview
         </p>

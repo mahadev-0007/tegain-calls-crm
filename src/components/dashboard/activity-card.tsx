@@ -94,10 +94,10 @@ export function ActivityCard({ activity, isOverdue, stages }: ActivityCardProps)
         </div>
       </div>
 
-      <div className="flex flex-col gap-2 border-t bg-slate-50/70 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+      <div className="flex flex-col gap-2 border-t bg-slate-50/70 px-4 py-3 sm:px-5">
         <CompleteActivityDialog activity={activity} stages={stages} />
 
-        <div className="flex items-center gap-2">
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center">
           {whatsappLink && (
             <a
               href={whatsappLink}
@@ -105,7 +105,7 @@ export function ActivityCard({ activity, isOverdue, stages }: ActivityCardProps)
               rel="noopener noreferrer"
               className={cn(
                 buttonVariants({ size: "sm", variant: "outline" }),
-                "gap-1.5 border-emerald-200 bg-white text-emerald-700 hover:bg-emerald-50"
+                "w-full justify-center gap-1.5 border-emerald-200 bg-white text-emerald-700 hover:bg-emerald-50 sm:w-auto"
               )}
             >
               <MessageCircle className="h-4 w-4" />
@@ -115,7 +115,10 @@ export function ActivityCard({ activity, isOverdue, stages }: ActivityCardProps)
           <SnoozeMenu activityId={activity.id} />
           <Link
             href={`/leads/${lead?.id}`}
-            className={cn(buttonVariants({ size: "sm", variant: "ghost" }), "gap-1 text-muted-foreground")}
+            className={cn(
+              buttonVariants({ size: "sm", variant: "ghost" }),
+              "w-full justify-center gap-1 text-muted-foreground sm:w-auto"
+            )}
           >
             View
             <ArrowRight className="h-3.5 w-3.5" />

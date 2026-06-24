@@ -74,7 +74,7 @@ export function EditLeadDialog({
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogTrigger className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-input bg-background px-2.5 text-sm font-medium hover:bg-accent hover:text-accent-foreground">
+      <DialogTrigger className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-lg border border-input bg-background px-2.5 text-sm font-medium hover:bg-accent hover:text-accent-foreground sm:h-8 sm:w-auto">
         <Pencil className="h-3.5 w-3.5" />
         Edit Lead
       </DialogTrigger>
@@ -93,7 +93,7 @@ export function EditLeadDialog({
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-2">
               <Label htmlFor="edit_phone">Phone</Label>
               <Input
@@ -113,7 +113,7 @@ export function EditLeadDialog({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-2">
               <Label htmlFor="edit_company">Company</Label>
               <Input
@@ -132,7 +132,7 @@ export function EditLeadDialog({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-2">
               <Label>Interested Package</Label>
               <Select value={packageId} onValueChange={(v) => setPackageId(v ?? "")}>

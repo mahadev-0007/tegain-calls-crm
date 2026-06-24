@@ -44,7 +44,7 @@ export function LeadStageSelect({
       onValueChange={handleChange}
       disabled={isPending}
     >
-      <SelectTrigger className="w-[200px]">
+      <SelectTrigger className="h-10 w-full min-w-0 sm:w-[200px]">
         <SelectValue>
           {currentStage ? (
             <span className="flex items-center gap-2">

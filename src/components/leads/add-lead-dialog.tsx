@@ -76,7 +76,7 @@ export function AddLeadDialog({ packages, teamMembers }: AddLeadDialogProps) {
             <Label htmlFor="full_name">Full Name *</Label>
             <Input id="full_name" name="full_name" required />
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-2">
               <Label htmlFor="phone">Phone</Label>
               <Input id="phone" name="phone" />
@@ -86,7 +86,7 @@ export function AddLeadDialog({ packages, teamMembers }: AddLeadDialogProps) {
               <Input id="email" name="email" type="email" />
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-2">
               <Label htmlFor="company">Company</Label>
               <Input id="company" name="company" />
@@ -96,7 +96,7 @@ export function AddLeadDialog({ packages, teamMembers }: AddLeadDialogProps) {
               <Input id="city" name="city" />
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-2">
               <Label>Interested Package</Label>
               <Select value={packageId} onValueChange={(v) => setPackageId(v ?? "")}>

@@ -50,7 +50,7 @@ export function LeadPackageSelect({
       onValueChange={handleChange}
       disabled={isPending || packages.length === 0}
     >
-      <SelectTrigger className="w-[220px]">
+      <SelectTrigger className="h-10 w-full min-w-0 sm:w-[220px]">
         <SelectValue>
           {selected
             ? `${selected.name} · ${formatPrice(selected.price)}`

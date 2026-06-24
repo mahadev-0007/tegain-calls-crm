@@ -33,7 +33,7 @@ export function PackagesManager({ packages }: PackagesManagerProps) {
 
   return (
     <Card>
-      <CardHeader className="flex flex-row items-center justify-between gap-4">
+      <CardHeader className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <CardTitle className="text-base">Pricing Packages</CardTitle>
           <p className="mt-1 text-sm text-muted-foreground">

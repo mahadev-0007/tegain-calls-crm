@@ -18,7 +18,7 @@ export default async function TodayPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Today&apos;s Follow-ups</h1>
+        <h1 className="text-xl font-bold tracking-tight sm:text-2xl">Today&apos;s Follow-ups</h1>
         <p className="text-muted-foreground">{today}</p>
       </div>
 

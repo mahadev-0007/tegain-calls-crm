@@ -48,7 +48,7 @@ export default async function LeadsPage({
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Leads</h1>
+          <h1 className="text-xl font-bold tracking-tight sm:text-2xl">Leads</h1>
           <p className="text-muted-foreground">
             Manage and filter your {totalCount} Meta ad leads
           </p>

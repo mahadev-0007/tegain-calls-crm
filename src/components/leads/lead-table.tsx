@@ -69,7 +69,84 @@ export function LeadTable({ leads, hasFilters }: LeadTableProps) {
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border bg-white shadow-sm">
+    <>
+      <div className="space-y-3 md:hidden">
+        {leads.map((lead) => {
+          const whatsapp = getWhatsAppLink(lead.phone);
+          const neverContacted = !lead.last_contacted_at;
+
+          return (
+            <div
+              key={lead.id}
+              onClick={() => router.push(`/leads/${lead.id}`)}
+              className="cursor-pointer rounded-xl border bg-white p-4 shadow-sm transition-colors active:bg-indigo-50/40"
+            >
+              <div className="flex items-start gap-3">
+                <LeadAvatar name={lead.full_name} />
+                <div className="min-w-0 flex-1">
+                  <p className="font-semibold">{lead.full_name}</p>
+                  {lead.company && (
+                    <p className="flex items-center gap-1 text-xs text-muted-foreground">
+                      <Building2 className="h-3 w-3 shrink-0" />
+                      <span className="truncate">{lead.company}</span>
+                    </p>
+                  )}
+                  <div className="mt-2 flex flex-wrap items-center gap-2">
+                    {lead.stage && (
+                      <Badge
+                        variant="secondary"
+                        className="font-normal"
+                        style={{
+                          backgroundColor: `${lead.stage.color}18`,
+                          color: lead.stage.color,
+                        }}
+                      >
+                        {lead.stage.name}
+                      </Badge>
+                    )}
+                    {neverContacted && (
+                      <Badge
+                        variant="outline"
+                        className="border-amber-200 bg-amber-50 text-amber-700"
+                      >
+                        Never contacted
+                      </Badge>
+                    )}
+                  </div>
+                </div>
+                <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-muted-foreground" />
+              </div>
+
+              <div className="mt-3 space-y-1.5 text-sm text-muted-foreground">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Phone className="h-3.5 w-3.5 shrink-0" />
+                    {formatPhone(lead.phone)}
+                  </span>
+                  {whatsapp && (
+                    <a
+                      href={whatsapp}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="rounded-md p-1 text-emerald-600 hover:bg-emerald-50"
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                    </a>
+                  )}
+                </div>
+                {lead.package && <p>Package: {lead.package.name}</p>}
+                {lead.assigned_member && (
+                  <p>Assigned: {lead.assigned_member.full_name}</p>
+                )}
+                <p>Created: {formatRelativeDate(getLeadCreatedAt(lead))}</p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="hidden overflow-hidden rounded-xl border bg-white shadow-sm md:block">
       <div className="overflow-x-auto">
         <table className="w-full min-w-[900px] border-collapse text-sm">
           <thead>
@@ -220,5 +297,6 @@ export function LeadTable({ leads, hasFilters }: LeadTableProps) {
         </table>
       </div>
     </div>
+    </>
   );
 }

@@ -30,14 +30,14 @@ export function PipelineBoard({ stages, leads }: PipelineBoardProps) {
   }
 
   return (
-    <div className="flex gap-4 overflow-x-auto pb-4">
+    <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4 sm:mx-0 sm:gap-4 sm:px-0">
       {activeStages.map((stage) => {
         const stageLeads = leads.filter((l) => l.stage_id === stage.id);
 
         return (
           <div
             key={stage.id}
-            className="flex w-72 shrink-0 flex-col rounded-xl border bg-white"
+            className="flex w-[min(82vw,18rem)] shrink-0 snap-start flex-col rounded-xl border bg-white sm:w-72"
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => {
               const leadId = e.dataTransfer.getData("leadId");

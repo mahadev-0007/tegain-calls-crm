@@ -62,14 +62,14 @@ export default async function LeadDetailPage({
       <div className="flex flex-col gap-6 lg:flex-row">
         <div className="flex-1 space-y-6">
           <Card>
-            <CardHeader className="flex flex-row items-start justify-between gap-4">
-              <div>
+            <CardHeader className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+              <div className="min-w-0">
                 <CardTitle className="text-xl">{lead.full_name}</CardTitle>
                 {lead.company && (
                   <p className="text-sm text-muted-foreground">{lead.company}</p>
                 )}
               </div>
-              <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
+              <div className="grid w-full grid-cols-1 gap-2 sm:w-auto sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-center lg:justify-end">
                 <EditLeadDialog
                   lead={lead}
                   packages={packages}
@@ -88,7 +88,7 @@ export default async function LeadDetailPage({
               </div>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="grid grid-cols-2 gap-4 text-sm">
+              <div className="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
                 <div>
                   <p className="text-muted-foreground">Phone</p>
                   <p className="font-medium">{formatPhone(lead.phone)}</p>
@@ -173,7 +173,7 @@ export default async function LeadDetailPage({
           />
 
           <Card>
-            <CardHeader className="flex flex-row items-center justify-between">
+            <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <CardTitle className="text-base">
                 Activity Timeline
                 {pendingCount > 0 && (
