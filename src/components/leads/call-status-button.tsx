@@ -46,21 +46,27 @@ export function CallStatusButton({
   }
 
   const currentLabel = currentStatus ? CALL_STATUS_LABELS[currentStatus] : null;
+  const emptyLabel = compact ? "Log call" : "Call Status";
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
         disabled={isPending}
         className={cn(
-          "inline-flex items-center justify-center gap-1.5 rounded-lg border px-3 text-sm font-medium shadow-sm transition-colors hover:opacity-90 disabled:opacity-50",
-          compact ? "h-8" : "h-10 w-full sm:w-auto",
+          "inline-flex items-center gap-1 font-medium transition-colors disabled:opacity-50",
+          compact
+            ? "h-7 max-w-[7.5rem] shrink-0 rounded-full border px-2.5 text-xs"
+            : "h-10 w-full justify-center gap-1.5 rounded-lg border px-3 text-sm shadow-sm sm:w-auto",
+          !compact && "justify-center",
           currentStatus
             ? CALL_STATUS_COLORS[currentStatus]
-            : "border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100"
+            : compact
+              ? "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+              : "border-indigo-200 bg-indigo-50 text-indigo-700 shadow-sm hover:bg-indigo-100"
         )}
       >
-        <PhoneCall className="h-4 w-4 shrink-0" />
-        {currentLabel ?? "Call Status"}
+        <PhoneCall className={cn("shrink-0", compact ? "h-3 w-3" : "h-4 w-4")} />
+        <span className="truncate">{currentLabel ?? emptyLabel}</span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-48">
         {CALL_STATUS_PRIORITY.map((status) => (

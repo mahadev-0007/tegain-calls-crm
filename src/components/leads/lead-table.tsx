@@ -121,11 +121,10 @@ export function LeadTable({ leads, hasFilters }: LeadTableProps) {
                 <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-muted-foreground" />
               </div>
 
-              <div className="mt-3 flex flex-wrap items-center gap-2">
+              <div className="mt-3">
                 <CallStatusButton
                   leadId={lead.id}
                   currentStatus={lead.call_status}
-                  compact
                 />
               </div>
 
@@ -170,7 +169,7 @@ export function LeadTable({ leads, hasFilters }: LeadTableProps) {
               <th className="px-4 py-3 font-medium">Form / Campaign</th>
               <th className="px-4 py-3 font-medium">Assigned</th>
               <th className="px-4 py-3 font-medium">Created</th>
-              <th className="px-4 py-3 font-medium">Call Status</th>
+              <th className="w-28 px-4 py-3 font-medium">Call Status</th>
               <th className="px-4 py-3 font-medium">Last Contact</th>
               <th className="px-4 py-3 font-medium w-24" />
             </tr>
@@ -275,7 +274,10 @@ export function LeadTable({ leads, hasFilters }: LeadTableProps) {
                     </p>
                   </td>
 
-                  <td className="px-4 py-3.5" onClick={(e) => e.stopPropagation()}>
+                  <td
+                    className="w-28 px-4 py-3.5"
+                    onClick={(e) => e.stopPropagation()}
+                  >
                     <CallStatusButton
                       leadId={lead.id}
                       currentStatus={lead.call_status}
