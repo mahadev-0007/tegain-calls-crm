@@ -20,6 +20,8 @@ export type CallStatus =
   | "wrong_number"
   | "not_interested";
 
+export type DemoSessionStatus = "scheduled" | "attended" | "not_attended";
+
 export interface Package {
   id: string;
   name: string;
@@ -69,6 +71,8 @@ export interface Lead {
   last_contacted_at: string | null;
   call_status: CallStatus | null;
   call_status_at: string | null;
+  demo_session_status: DemoSessionStatus;
+  demo_session_status_at: string | null;
   import_batch_id: string | null;
   created_at: string;
   updated_at: string;

@@ -9,6 +9,10 @@ import { ActivityTimeline } from "@/components/leads/activity-timeline";
 import { AddActivityDialog } from "@/components/leads/add-activity-dialog";
 import { CallStatusBadge, CallStatusButton } from "@/components/leads/call-status-button";
 import { CustomFieldsCard } from "@/components/leads/custom-fields-card";
+import {
+  DemoSessionStatusBadge,
+  DemoSessionStatusSelect,
+} from "@/components/leads/demo-session-status-select";
 import { EditLeadDialog } from "@/components/leads/edit-lead-dialog";
 import { LeadNotesEditor } from "@/components/leads/lead-notes-editor";
 import { LeadPackageSelect } from "@/components/leads/lead-package-select";
@@ -80,6 +84,10 @@ export default async function LeadDetailPage({
                   leadId={lead.id}
                   currentPackageId={lead.package_id}
                   packages={packages}
+                />
+                <DemoSessionStatusSelect
+                  leadId={lead.id}
+                  currentStatus={lead.demo_session_status ?? "not_attended"}
                 />
                 <LeadStageSelect
                   leadId={lead.id}
@@ -157,6 +165,14 @@ export default async function LeadDetailPage({
                     ) : (
                       <span className="font-medium text-slate-400">Not logged</span>
                     )}
+                  </div>
+                </div>
+                <div>
+                  <p className="text-muted-foreground">Demo Session</p>
+                  <div className="mt-1">
+                    <DemoSessionStatusBadge
+                      status={lead.demo_session_status ?? "not_attended"}
+                    />
                   </div>
                 </div>
               </div>

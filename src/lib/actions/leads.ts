@@ -4,8 +4,8 @@ import { revalidatePath } from "next/cache";
 import { addDays, format } from "date-fns";
 import { createClient } from "@/lib/supabase/server";
 import { applyActivityRules, createInitialContactActivity } from "@/lib/activity-rules";
-import { CALL_STATUS_LABELS } from "@/lib/constants";
-import type { CallStatus, CreateLeadInput } from "@/types/database";
+import { CALL_STATUS_LABELS, DEMO_SESSION_STATUS_LABELS } from "@/lib/constants";
+import type { CallStatus, CreateLeadInput, DemoSessionStatus } from "@/types/database";
 
 export async function createLead(input: CreateLeadInput) {
   const supabase = await createClient();
@@ -66,6 +66,8 @@ type UpdateLeadInput = Partial<
   last_contacted_at?: string;
   call_status?: CallStatus | null;
   call_status_at?: string | null;
+  demo_session_status?: DemoSessionStatus;
+  demo_session_status_at?: string | null;
 };
 
 export async function updateLead(id: string, updates: UpdateLeadInput) {
@@ -182,6 +184,59 @@ export async function updateCallStatus(leadId: string, status: CallStatus) {
       status: "pending",
       priority: status === "busy" ? "urgent" : "high",
       due_date: dueDate,
+      created_by: user?.id,
+      source: "system",
+    });
+  }
+
+  revalidatePath("/");
+  revalidatePath("/leads");
+  revalidatePath(`/leads/${leadId}`);
+}
+
+export async function updateDemoSessionStatus(
+  leadId: string,
+  status: DemoSessionStatus
+) {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  const now = new Date().toISOString();
+  const label = DEMO_SESSION_STATUS_LABELS[status];
+
+  const { error } = await supabase
+    .from("leads")
+    .update({
+      demo_session_status: status,
+      demo_session_status_at: now,
+    })
+    .eq("id", leadId);
+
+  if (error) throw new Error(error.message);
+
+  await supabase.from("activities").insert({
+    lead_id: leadId,
+    type: "note",
+    title: `Demo: ${label}`,
+    status: "completed",
+    priority: status === "scheduled" ? "high" : "medium",
+    due_date: format(new Date(), "yyyy-MM-dd"),
+    completed_at: now,
+    completed_by: user?.id,
+    created_by: user?.id,
+    source: "manual",
+  });
+
+  if (status === "scheduled") {
+    await supabase.from("activities").insert({
+      lead_id: leadId,
+      type: "demo_session",
+      title: "Demo session scheduled",
+      status: "pending",
+      priority: "high",
+      due_date: format(addDays(new Date(), 1), "yyyy-MM-dd"),
       created_by: user?.id,
       source: "system",
     });

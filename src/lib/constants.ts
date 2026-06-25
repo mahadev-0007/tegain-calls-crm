@@ -1,4 +1,27 @@
-import type { ActivityPriority, ActivityType, CallStatus } from "@/types/database";
+import type {
+  ActivityPriority,
+  ActivityType,
+  CallStatus,
+  DemoSessionStatus,
+} from "@/types/database";
+
+export const DEMO_SESSION_STATUS_LABELS: Record<DemoSessionStatus, string> = {
+  scheduled: "Scheduled",
+  attended: "Attended",
+  not_attended: "Not Attended",
+};
+
+export const DEMO_SESSION_STATUS_COLORS: Record<DemoSessionStatus, string> = {
+  scheduled: "bg-violet-100 text-violet-800 border-violet-200",
+  attended: "bg-emerald-100 text-emerald-800 border-emerald-200",
+  not_attended: "bg-slate-100 text-slate-600 border-slate-200",
+};
+
+export const DEMO_SESSION_STATUS_OPTIONS: DemoSessionStatus[] = [
+  "scheduled",
+  "attended",
+  "not_attended",
+];
 
 export const CALL_STATUS_LABELS: Record<CallStatus, string> = {
   callback: "Call Back",

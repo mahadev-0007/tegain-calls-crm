@@ -12,6 +12,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CallStatusBadge, CallStatusButton } from "@/components/leads/call-status-button";
+import { DemoSessionStatusSelect } from "@/components/leads/demo-session-status-select";
 import { cn } from "@/lib/utils";
 import {
   formatDate,
@@ -108,6 +109,11 @@ export function LeadTable({ leads, hasFilters }: LeadTableProps) {
                     {lead.call_status && (
                       <CallStatusBadge status={lead.call_status} />
                     )}
+                    <DemoSessionStatusSelect
+                      leadId={lead.id}
+                      currentStatus={lead.demo_session_status ?? "not_attended"}
+                      compact
+                    />
                     {neverContacted && !lead.call_status && (
                       <Badge
                         variant="outline"
@@ -121,10 +127,14 @@ export function LeadTable({ leads, hasFilters }: LeadTableProps) {
                 <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-muted-foreground" />
               </div>
 
-              <div className="mt-3">
+              <div className="mt-3 flex flex-wrap gap-2">
                 <CallStatusButton
                   leadId={lead.id}
                   currentStatus={lead.call_status}
+                />
+                <DemoSessionStatusSelect
+                  leadId={lead.id}
+                  currentStatus={lead.demo_session_status ?? "not_attended"}
                 />
               </div>
 
@@ -159,7 +169,7 @@ export function LeadTable({ leads, hasFilters }: LeadTableProps) {
 
       <div className="hidden overflow-hidden rounded-xl border bg-white shadow-sm md:block">
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[1000px] border-collapse text-sm">
+        <table className="w-full min-w-[1100px] border-collapse text-sm">
           <thead>
             <tr className="border-b bg-slate-50/80 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">
               <th className="px-4 py-3 font-medium">Lead</th>
@@ -170,6 +180,7 @@ export function LeadTable({ leads, hasFilters }: LeadTableProps) {
               <th className="px-4 py-3 font-medium">Assigned</th>
               <th className="px-4 py-3 font-medium">Created</th>
               <th className="w-28 px-4 py-3 font-medium">Call Status</th>
+              <th className="w-32 px-4 py-3 font-medium">Demo</th>
               <th className="px-4 py-3 font-medium">Last Contact</th>
               <th className="px-4 py-3 font-medium w-24" />
             </tr>
@@ -281,6 +292,17 @@ export function LeadTable({ leads, hasFilters }: LeadTableProps) {
                     <CallStatusButton
                       leadId={lead.id}
                       currentStatus={lead.call_status}
+                      compact
+                    />
+                  </td>
+
+                  <td
+                    className="w-32 px-4 py-3.5"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <DemoSessionStatusSelect
+                      leadId={lead.id}
+                      currentStatus={lead.demo_session_status ?? "not_attended"}
                       compact
                     />
                   </td>
