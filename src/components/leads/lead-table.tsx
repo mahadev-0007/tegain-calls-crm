@@ -11,8 +11,9 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { CallStatusBadge, CallStatusButton } from "@/components/leads/call-status-button";
+import { CallStatusButton } from "@/components/leads/call-status-button";
 import { DemoSessionStatusSelect } from "@/components/leads/demo-session-status-select";
+import { LeadStageSelect } from "@/components/leads/lead-stage-select";
 import { cn } from "@/lib/utils";
 import {
   formatDate,
@@ -21,10 +22,11 @@ import {
   getLeadCreatedAt,
   getWhatsAppLink,
 } from "@/lib/format";
-import type { LeadWithRelations } from "@/types/database";
+import type { LeadWithRelations, Stage } from "@/types/database";
 
 interface LeadTableProps {
   leads: LeadWithRelations[];
+  stages: Stage[];
   hasFilters?: boolean;
 }
 
@@ -51,7 +53,7 @@ function LeadAvatar({ name }: { name: string }) {
   );
 }
 
-export function LeadTable({ leads, hasFilters }: LeadTableProps) {
+export function LeadTable({ leads, stages, hasFilters }: LeadTableProps) {
   const router = useRouter();
 
   if (leads.length === 0) {
@@ -94,26 +96,6 @@ export function LeadTable({ leads, hasFilters }: LeadTableProps) {
                     </p>
                   )}
                   <div className="mt-2 flex flex-wrap items-center gap-2">
-                    {lead.stage && (
-                      <Badge
-                        variant="secondary"
-                        className="font-normal"
-                        style={{
-                          backgroundColor: `${lead.stage.color}18`,
-                          color: lead.stage.color,
-                        }}
-                      >
-                        {lead.stage.name}
-                      </Badge>
-                    )}
-                    {lead.call_status && (
-                      <CallStatusBadge status={lead.call_status} />
-                    )}
-                    <DemoSessionStatusSelect
-                      leadId={lead.id}
-                      currentStatus={lead.demo_session_status ?? "not_attended"}
-                      compact
-                    />
                     {neverContacted && !lead.call_status && (
                       <Badge
                         variant="outline"
@@ -127,7 +109,16 @@ export function LeadTable({ leads, hasFilters }: LeadTableProps) {
                 <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-muted-foreground" />
               </div>
 
-              <div className="mt-3 flex flex-wrap gap-2">
+              <div
+                className="mt-3 flex flex-wrap gap-2"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <LeadStageSelect
+                  leadId={lead.id}
+                  currentStageId={lead.stage_id}
+                  stages={stages}
+                  compact
+                />
                 <CallStatusButton
                   leadId={lead.id}
                   currentStatus={lead.call_status}
@@ -157,9 +148,6 @@ export function LeadTable({ leads, hasFilters }: LeadTableProps) {
                   )}
                 </div>
                 {lead.package && <p>Package: {lead.package.name}</p>}
-                {lead.assigned_member && (
-                  <p>Assigned: {lead.assigned_member.full_name}</p>
-                )}
                 <p>Created: {formatRelativeDate(getLeadCreatedAt(lead))}</p>
               </div>
             </div>
@@ -169,15 +157,13 @@ export function LeadTable({ leads, hasFilters }: LeadTableProps) {
 
       <div className="hidden overflow-hidden rounded-xl border bg-white shadow-sm md:block">
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[1100px] border-collapse text-sm">
+        <table className="w-full min-w-[960px] border-collapse text-sm">
           <thead>
             <tr className="border-b bg-slate-50/80 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">
               <th className="px-4 py-3 font-medium">Lead</th>
               <th className="px-4 py-3 font-medium">Contact</th>
-              <th className="px-4 py-3 font-medium">Stage</th>
+              <th className="w-36 px-4 py-3 font-medium">Stage</th>
               <th className="px-4 py-3 font-medium">Package</th>
-              <th className="px-4 py-3 font-medium">Form / Campaign</th>
-              <th className="px-4 py-3 font-medium">Assigned</th>
               <th className="px-4 py-3 font-medium">Created</th>
               <th className="w-28 px-4 py-3 font-medium">Call Status</th>
               <th className="w-32 px-4 py-3 font-medium">Demo</th>
@@ -231,48 +217,21 @@ export function LeadTable({ leads, hasFilters }: LeadTableProps) {
                     </div>
                   </td>
 
-                  <td className="px-4 py-3.5">
-                    {lead.stage ? (
-                      <Badge
-                        variant="secondary"
-                        className="font-normal"
-                        style={{
-                          backgroundColor: `${lead.stage.color}18`,
-                          color: lead.stage.color,
-                        }}
-                      >
-                        {lead.stage.name}
-                      </Badge>
-                    ) : (
-                      "—"
-                    )}
+                  <td
+                    className="w-36 px-4 py-3.5"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <LeadStageSelect
+                      leadId={lead.id}
+                      currentStageId={lead.stage_id}
+                      stages={stages}
+                      compact
+                    />
                   </td>
 
                   <td className="px-4 py-3.5 text-muted-foreground">
                     {lead.package?.name ?? (
                       <span className="text-slate-300">—</span>
-                    )}
-                  </td>
-
-                  <td className="px-4 py-3.5">
-                    <div className="max-w-[160px]">
-                      {lead.form_name && (
-                        <p className="truncate text-xs font-medium">{lead.form_name}</p>
-                      )}
-                      {lead.meta_campaign && (
-                        <p className="truncate text-xs text-muted-foreground">
-                          {lead.meta_campaign}
-                        </p>
-                      )}
-                      {!lead.form_name && !lead.meta_campaign && (
-                        <span className="text-slate-300">—</span>
-                      )}
-                    </div>
-                  </td>
-
-                  <td className="px-4 py-3.5 text-muted-foreground">
-                    {lead.assigned_member?.full_name ?? (
-                      <span className="text-slate-300">Unassigned</span>
                     )}
                   </td>
 

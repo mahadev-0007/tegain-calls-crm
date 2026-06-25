@@ -67,7 +67,7 @@ export default async function LeadsPage({
         />
       </Suspense>
 
-      <LeadTable leads={leads} hasFilters={hasFilters} />
+      <LeadTable leads={leads} stages={stages} hasFilters={hasFilters} />
     </div>
   );
 }
